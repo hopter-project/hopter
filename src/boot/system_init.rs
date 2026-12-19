@@ -58,8 +58,9 @@ fn enable_systick(cp: &mut cortex_m::Peripherals) {
         cp.SYST.csr.write(val);
     }
 
-    // Trigger an interrupt for every 1 millisecond.
-    cp.SYST.set_reload(config::SYSTICK_FREQUENCY_HZ / 1000);
+    // Trigger an interrupt for every 1 millisecond. The counter counts from the
+    // reload value down to 0, so a period takes one more cycle than the value.
+    cp.SYST.set_reload(config::SYSTICK_FREQUENCY_HZ / 1000 - 1);
     cp.SYST.clear_current();
     cp.SYST.enable_counter();
 
